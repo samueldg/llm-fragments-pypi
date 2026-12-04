@@ -58,7 +58,7 @@ repo = "https://github.com/astral-sh/ruff-pre-commit"
 rev = "v0.17.1"
 hooks = [
     { id = "ruff-check" },
-    { id = "ruff-format" },
+    { id = "ruff-format", stage_fixed = true },
 ]
 
 [[tool.prek.repos]]
