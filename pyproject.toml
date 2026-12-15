@@ -53,6 +53,13 @@ dev = [
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+[tool.uv]
+required-version = ">=0.13.14"
+# Skip releases younger than 3 days: most compromised uploads are pulled from PyPI within hours.
+exclude-newer = "3 days"
+# certifi ships CA trust-root removals, which must land as soon as they are published.
+exclude-newer-package = { certifi = false }
+
 [[tool.prek.repos]]
 repo = "https://github.com/astral-sh/ruff-pre-commit"
 rev = "v0.17.1"
@@ -63,7 +70,7 @@ hooks = [
 
 [[tool.prek.repos]]
 repo = "https://github.com/astral-sh/uv-pre-commit"
-rev = "0.9.7"
+rev = "0.13.14"
 hooks = [
     { id = "uv-lock" },
 ]
