@@ -15,7 +15,6 @@ classifiers = [
     "Environment :: Console",
     "Environment :: Plugins",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: Apache Software License",
     "Natural Language :: English",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
@@ -30,7 +29,8 @@ classifiers = [
     "Topic :: Utilities",
     "Typing :: Typed",
 ]
-license = { file = "LICENSE" }
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 
 [project.urls]
 Homepage = "https://github.com/samueldg/llm-fragments-pypi"
@@ -50,8 +50,11 @@ dev = [
 ]
 
 [build-system]
-requires = ["hatchling>=1.33.0,<2"]
-build-backend = "hatchling.build"
+requires = ["uv_build>=0.13.14,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
 
 [tool.uv]
 required-version = ">=0.13.14"
