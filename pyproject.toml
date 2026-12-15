@@ -3,11 +3,11 @@ name = "llm-fragments-pypi"
 version = "0.1.2"
 description = "LLM fragments plugin for PyPI packages metadata"
 authors = [{ name = "Samuel Dion-Girardeau"}]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 readme = "README.md"
 dependencies = [
-    "httpx>=0.28.1",
-    "llm>=0.24",
+    "httpx2>=2.18.0,<3",
+    "llm>=0.34",
 ]
 keywords = ["llm", "llm-fragments", "pypi"]
 classifiers = [
@@ -21,11 +21,11 @@ classifiers = [
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Topic :: Utilities",
     "Typing :: Typed",
@@ -44,18 +44,25 @@ fragments_pypi = "llm_fragments_pypi"
 
 [dependency-groups]
 dev = [
-    "prek>=0.6.0,<0.7",
-    "pytest>=8.4.2,<9",
-    "ruff>=0.17.1,<0.18",
+    "prek>=0.6.1,<0.7",
+    "pytest>=9.2.0,<10",
+    "ruff>=0.17.7,<0.18",
 ]
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.33.0,<2"]
 build-backend = "hatchling.build"
+
+[tool.uv]
+required-version = ">=0.13.14"
+# Skip releases younger than 3 days: most compromised uploads are pulled from PyPI within hours.
+exclude-newer = "3 days"
+# certifi ships CA trust-root removals, which must land as soon as they are published.
+exclude-newer-package = { certifi = false }
 
 [[tool.prek.repos]]
 repo = "https://github.com/astral-sh/ruff-pre-commit"
-rev = "v0.17.1"
+rev = "v0.17.7"
 hooks = [
     { id = "ruff-check" },
     { id = "ruff-format", stage_fixed = true },
@@ -63,20 +70,27 @@ hooks = [
 
 [[tool.prek.repos]]
 repo = "https://github.com/astral-sh/uv-pre-commit"
-rev = "0.9.7"
+rev = "0.13.14"
 hooks = [
     { id = "uv-lock" },
 ]
 
 [[tool.prek.repos]]
 repo = "https://github.com/jackdewinter/pymarkdown"
-rev = "v0.9.33"
+rev = "v0.9.42"
 hooks = [
     { id = "pymarkdown" },
 ]
 
+[[tool.prek.repos]]
+repo = "https://github.com/zizmorcore/zizmor-pre-commit"
+rev = "v1.33.1"
+hooks = [
+    { id = "zizmor" },
+]
+
 [tool.ruff]
-target-version = 'py310'
+target-version = 'py311'
 line-length = 119
 
 [tool.ruff.lint]
