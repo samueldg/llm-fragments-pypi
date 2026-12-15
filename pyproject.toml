@@ -1,6 +1,6 @@
 [project]
 name = "llm-fragments-pypi"
-version = "0.1.2"
+version = "0.2.0"
 description = "LLM fragments plugin for PyPI packages metadata"
 authors = [{ name = "Samuel Dion-Girardeau"}]
 requires-python = ">=3.11"
