@@ -1,6 +1,6 @@
 import json
 
-import httpx
+import httpx2
 import llm
 
 _PREFIX = "pypi"
@@ -50,6 +50,6 @@ def _get_pypi_package_metadata(package_name: str, version: str | None = None) ->
     else:
         package_url = f"https://pypi.org/pypi/{package_name}/{version}/json"
 
-    response = httpx.get(package_url, headers=_PYPI_JSON_API_HEADERS)
+    response = httpx2.get(package_url, headers=_PYPI_JSON_API_HEADERS)
     response.raise_for_status()
     return response.json()
