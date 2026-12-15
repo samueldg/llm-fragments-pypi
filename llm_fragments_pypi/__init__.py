@@ -17,6 +17,11 @@ def register_fragment_loaders(register):
 
 
 def pypi_package_metadata_loader(argument: str) -> list[llm.Fragment]:
+    """
+    Load a PyPI package's metadata, description and license as fragments
+
+    Argument is a package name, optionally with a version: package or package@version
+    """
     parts = argument.split("@", maxsplit=1)
     package_data = _get_pypi_package_metadata(*parts)
 
