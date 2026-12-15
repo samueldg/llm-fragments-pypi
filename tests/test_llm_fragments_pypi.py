@@ -63,3 +63,9 @@ def test_pypi_package_metadata_loader_with_version():
     license_fragment = _get_fragment_by_source(fragments, "llm@0.24/license")
     assert str(license_fragment)  # Should have some content
     assert len(str(license_fragment)) > 0
+
+
+def test_loader_is_registered_with_docs():
+    loader = llm.get_fragment_loaders()[PREFIX]
+    assert loader is llm_fragments_pypi.pypi_package_metadata_loader
+    assert loader.__doc__
