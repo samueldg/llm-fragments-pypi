@@ -17,16 +17,37 @@ jobs:
       matrix:
         python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Install uv, set up Python ${{ matrix.python-version }}
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v10.4.2
         with:
+          version: "0.13.14"
+          checksum: 7102a7a85acbd33cd847451ead0b1e955ce28029e17ddb6bcc2bbc35f8fa2595
           python-version: ${{ matrix.python-version }}
           enable-cache: true
 
       - name: Run pre-commit
-        run: uv run prek run --show-diff-on-failure --color=always --all-files
+        run: uv run --locked prek run --show-diff-on-failure --color=always --all-files
 
       - name: Test
-        run: uv run pytest
+        run: uv run --locked pytest
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.14"
+          checksum: 7102a7a85acbd33cd847451ead0b1e955ce28029e17ddb6bcc2bbc35f8fa2595
+          enable-cache: false
+
+      - name: Audit locked dependencies
+        run: uv audit --locked --preview-features audit-command

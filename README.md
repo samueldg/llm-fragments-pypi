@@ -97,3 +97,21 @@ Run tests:
 ```sh
 uv run pytest
 ```
+
+### Upgrading dependencies
+
+The lock file skips PyPI releases younger than 3 days (`exclude-newer` in `pyproject.toml`).
+Refresh it and check for known vulnerabilities with:
+
+```sh
+uv lock --upgrade
+uv audit --preview-features audit-command
+```
+
+GitHub Actions are pinned to commits in `.github/workflows/actions.lock`.
+After changing a `uses:` line or adding a workflow, regenerate it:
+
+```sh
+gh extension install github/gh-actions-lock
+gh actions-lock --no-narrow
+```

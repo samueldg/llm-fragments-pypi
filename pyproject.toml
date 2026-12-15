@@ -82,6 +82,13 @@ hooks = [
     { id = "pymarkdown" },
 ]
 
+[[tool.prek.repos]]
+repo = "https://github.com/zizmorcore/zizmor-pre-commit"
+rev = "v1.33.1"
+hooks = [
+    { id = "zizmor" },
+]
+
 [tool.ruff]
 target-version = 'py311'
 line-length = 119

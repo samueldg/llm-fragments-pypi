@@ -14,14 +14,19 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v7
         with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.14"
+          checksum: 7102a7a85acbd33cd847451ead0b1e955ce28029e17ddb6bcc2bbc35f8fa2595
           python-version: "3.14"
+          enable-cache: false
 
       - name: Build
-        run: uv build
+        run: uv build --no-sources
 
       - name: Publish
         run: uv publish
