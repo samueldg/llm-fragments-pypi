@@ -15,7 +15,6 @@ classifiers = [
     "Environment :: Console",
     "Environment :: Plugins",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: Apache Software License",
     "Natural Language :: English",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
@@ -30,7 +29,8 @@ classifiers = [
     "Topic :: Utilities",
     "Typing :: Typed",
 ]
-license = { file = "LICENSE" }
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 
 [project.urls]
 Homepage = "https://github.com/samueldg/llm-fragments-pypi"
